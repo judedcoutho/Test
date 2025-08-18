@@ -1,0 +1,6 @@
+{
+  "devDependencies": {
+    "htmlhint": "^1.6.3",
+    "stylelint": "^16.23.1"
+  }
+}

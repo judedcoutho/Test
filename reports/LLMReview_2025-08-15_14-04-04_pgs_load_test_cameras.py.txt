@@ -1,0 +1,155 @@
+### Critical Issues
+
+1. **Exception Handling Gaps**: The code does not handle all possible exceptions that could occur during execution, such as network errors or database connection issues.
+2. **Logging Improvements**: Logging should include more detailed information about errors or unexpected behavior.
+
+### Fix Snippets
+
+```python
+import logging
+from datetime import datetime, timedelta
+
+# Initialize logger
+logging.basicConfig(level=logging.INFO)
+
+def main():
+    try:
+        duration_from_db()
+        fetch_cameras_for_processing_from_redis()
+
+        write_log("main", "Resetting and restarting daemons...")
+        if not reset_and_restart_supervisor_and_occupancy():
+            write_log("main", "Failed to reset and restart daemons")
+            return
+
+        while True:
+
+            # Process images and get timing metrics
+            output_path = get_output_file_path()
+            process_result = process_images_by_yml(EXCEL_PATH, output_path, wait_after_iteration=0*60)
+
+            if not process_result:
+                write_log("main", "Image processing failed")
+                continue
+
+            processing_metrics = process_result['metrics']
+
+            # SystemExit(0)
+
+            # Wait for processing
+            write_log("main", f"Waiting {WAIT_AFTER_PROCESSING//60} minutes for processing... Current time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+            time.sleep(WAIT_AFTER_PROCESSING)
+
+            # Fetch space reports with timing
+            fetch_result = fetch_and_update_all_from_excel(processing_metrics)
+
+            if not fetch_result:
+                write_log("main", "Space report processing failed")
+                continue
+
+            processing_metrics.update(fetch_result['metrics'])
+
+            # Run analysis with enhanced metrics
+            analysis_results = run_analysis_script(processing_metrics)
+
+            if analysis_results:
+                success_rate = analysis_results['success_rate']
+                write_log("main", 
+                        f\"Analysis results - Success: {success_rate:.2f}% | \"\n"
+                        f\"Cameras: {analysis_results['processed_cameras']}/{analysis_results['total_cameras']} | \"\n"
+                        f\"Total Time: {analysis_results['total_time_seconds']:.2f}s\")\n"
+
+                adjust_camera_limit(success_rate)
+
+                if success_rate >= SUCCESS_TARGET:
+                    write_log("main", f\"Target success rate of {SUCCESS_TARGET}% achieved!\")
+                    break
+            else:
+                write_log("main", \"Failed to get analysis results\")
+
+            # Wait before next run
+            write_log("main", f\"Waiting {WAIT_BETWEEN_RUNS//60} minutes before next run... Current time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\")
+            time.sleep(WAIT_BETWEEN_RUNS)
+
+    except Exception as e:
+        write_exception("main", e)
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()
+```
+
+### Edge Cases/Exception Handling Gaps
+
+1. **Network Issues**: The code does not handle network-related exceptions that might occur during data fetching or processing.
+2. **Resource Limitations**: The code does not handle resource limitations such as disk space or memory usage.
+
+### Tests to Add
+
+```python
+import unittest
+from unittest.mock import patch, MagicMock
+from pgs_load_test_cameras import main, write_log, write_exception
+
+class TestPGSLoadTestCameras(unittest.TestCase):
+    @patch('pgs_load_test_cameras.duration_from_db')
+    @patch('pgs_load_test_cameras.fetch_cameras_for_processing_from_redis')
+    def test_main_success(self, mock_fetch_cameras, mock_duration):
+        mock_fetch_cameras.return_value = True
+        mock_duration.return_value = True
+
+        with patch('pgs_load_test_cameras.reset_and_restart_supervisor_and_occupancy') as mock_reset:
+            mock_reset.return_value = True
+
+            with patch('pgs_load_test_cameras.get_output_file_path') as mock_get_output_path:
+                mock_get_output_path.return_value = 'output/path'
+
+                with patch('pgs_load_test_cameras.process_images_by_yml') as mock_process_images:
+                    mock_process_images.return_value = {'metrics': {}}\n
+
+                    with patch('pgs_load_test_cameras.fetch_and_update_all_from_excel') as mock_fetch_space_reports:
+                        mock_fetch_space_reports.return_value = {'metrics': {}}\n
+
+                        with patch('pgs_load_test_cameras.run_analysis_script') as mock_run_analysis:
+                            mock_run_analysis.return_value = {'success_rate': 90.0, 'processed_cameras': 100, 'total_cameras': 200, 'total_time_seconds': 3600}\n
+
+                            with patch('pgs_load_test_cameras.adjust_camera_limit') as mock_adjust_camera:
+                                main()
+
+        self.assertTrue(mock_fetch_cameras.called)
+        self.assertTrue(mock_duration.called)
+        self.assertTrue(mock_reset.called)
+        self.assertTrue(mock_get_output_path.called)
+        self.assertTrue(mock_process_images.called)
+        self.assertTrue(mock_fetch_space_reports.called)
+        self.assertTrue(mock_run_analysis.called)
+        self.assertTrue(mock_adjust_camera.called)
+
+    @patch('pgs_load_test_cameras.duration_from_db')
+    @patch('pgs_load_test_cameras.fetch_cameras_for_processing_from_redis')
+    def test_main_failure(self, mock_fetch_cameras, mock_duration):
+        mock_fetch_cameras.return_value = True
+        mock_duration.return_value = True
+
+        with patch('pgs_load_test_cameras.reset_and_restart_supervisor_and_occupancy') as mock_reset:
+            mock_reset.return_value = False
+
+            main()
+
+        self.assertTrue(mock_write_log.called_with("main", "Failed to reset and restart daemons"))
+
+    @patch('pgs_load_test_cameras.duration_from_db')
+    @patch('pgs_load_test_cameras.fetch_cameras_for_processing_from_redis')
+    def test_main_exception(self, mock_fetch_cameras, mock_duration):
+        mock_fetch_cameras.return_value = True
+        mock_duration.return_value = True
+
+        with patch('pgs_load_test_cameras.reset_and_restart_supervisor_and_occupancy') as mock_reset:
+            mock_reset.side_effect = Exception("Test exception")
+
+            main()
+
+        self.assertTrue(mock_write_exception.called_with("main", "Test exception"))
+```
+
+These tests cover the basic functionality of the `main` function and handle potential exceptions that might occur during execution.

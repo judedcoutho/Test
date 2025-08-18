@@ -1,0 +1,135 @@
+# review.config.yml
+
+global:
+  always:
+    - name: gitleaks
+      run: "gitleaks detect --report-format json --report-path reports/gitleaks.json"
+      gate: { any_findings: fail }  # fail if any secret found
+  deps:
+    python:
+      run: "pip-audit -r requirements.txt -f json -o reports/pip_audit.json"
+      gate: { severity: ["critical","high"] }
+    js:
+      run: "npm audit --json > reports/npm_audit.json"
+      gate: { severity: ["critical","high"] }
+    php:
+      run: "composer audit --format=json > reports/composer_audit.json"
+      gate: { severity: ["critical","high"] }
+    java:
+      run: "dependency-check.sh --format JSON --out reports --scan ."
+      gate: { severity: ["Critical","High"] }
+    any:
+      run: "trivy fs --scanners vuln,secret,config --format json --output reports/trivy.json ."
+      gate: { severity: ["CRITICAL","HIGH"] }
+
+languages:
+  python:
+    globs: ["**/*.py"]
+    tools:
+      - name: ruff
+        run: "ruff check {scope} --output-format=json > reports/ruff.json"
+        gate: { errors: ">0" }   # treat Ruff error-class as fail
+      - name: bandit
+        run: "bandit -r {scope} -f json -o reports/bandit.json"
+        gate: { severity: ["high"] }
+      - name: mypy
+        run: "mypy {scope} --junit-xml reports/mypy.xml"
+        optional: true
+      - name: radon
+        run: "radon cc {scope} -j > reports/radon.json"
+        optional: true
+        gate: { complexity_max: "C" }  # fail if any func > C
+
+  cpp:
+    globs: ["**/*.{cc,cpp,cxx,h,hpp}"]
+    tools:
+      - name: clang-tidy
+        # requires compile_commands.json or -p build dir; adjust as needed
+        run: "clang-tidy -p build {changed} > reports/clang_tidy.txt"
+        gate: { errors: ">0" }
+      - name: cppcheck
+        run: "cppcheck --enable=all --inline-suppr --xml {scope} 2> reports/cppcheck.xml"
+        gate: { severity: ["error"] }
+
+  c:
+    globs: ["**/*.{c,h}"]
+    tools:
+      - name: clang-tidy
+        run: "clang-tidy -p build {changed} > reports/clang_tidy_c.txt"
+        gate: { errors: ">0" }
+      - name: cppcheck
+        run: "cppcheck --enable=all --std=c11 --inline-suppr --xml {scope} 2> reports/cppcheck_c.xml"
+        gate: { severity: ["error"] }
+
+  php:
+    globs: ["**/*.php"]
+    tools:
+      - name: phpstan
+        run: "phpstan analyse --error-format=json > reports/phpstan.json"
+        gate: { errors: ">0" }
+      - name: psalm
+        run: "psalm --output-format=json > reports/psalm.json"
+        gate: { severity: ["error"] }
+      - name: phpcs
+        run: "phpcs --standard=PSR12 --report=json {scope} > reports/phpcs.json"
+      - name: phpmd
+        run: "phpmd {scope} json cleancode,codesize,design,naming,unusedcode > reports/phpmd.json"
+
+  java:
+    globs: ["**/*.java"]
+    tools:
+      - name: spotbugs
+        run: "spotbugs -textui -xml -output reports/spotbugs.xml target/*.jar"
+        gate: { severity: ["High"] }
+      - name: findsecbugs
+        run: "findsecbugs.sh -high -xml -output reports/findsecbugs.xml target/*.jar"
+        gate: { severity: ["High"] }
+      - name: pmd
+        run: "pmd check -d {scope} -R category/java/bestpractices.xml -f xml > reports/pmd.xml"
+
+  js:
+    globs: ["**/*.{js,jsx,ts,tsx}"]
+    tools:
+      - name: eslint
+        run: "eslint {scope} -f json -o reports/eslint.json"
+        gate: { errors: ">0" }
+      - name: typecheck
+        run: "tsc --noEmit"
+        optional: true
+
+  web:  # HTML/CSS/SCSS
+    globs: ["**/*.{html,htm,css,scss}"]
+    tools:
+      - name: htmlhint
+        run: "htmlhint {scope} --format json > reports/htmlhint.json"
+        optional: true
+      - name: stylelint
+        run: "stylelint \"**/*.{css,scss}\" -f json > reports/stylelint.json"
+        optional: true
+
+  sql:   # MySQL / SQL files
+    globs: ["**/*.{sql,ddl,dml}"]
+    tools:
+      - name: sqlfluff
+        # Choose your dialect; for MySQL set: --dialect mysql
+        run: "sqlfluff lint {scope} --dialect mysql --format json > reports/sqlfluff.json"
+        gate: { violations: ">0" }
+      - name: semgrep-sql-injection
+        # Generic SQL injection patterns in code or .sql (optional)
+        run: "semgrep --config p/owasp-top-ten --json --output reports/semgrep_owasp.json {scope}"
+        optional: true
+
+# Optional policy thresholds for orchestrator (interpreted by your runner)
+policy:
+  gates_priority:
+    - secrets
+    - deps_high_critical
+    - security_high
+    - static_errors
+    - quality_thresholds
+  defaults:
+    fail_on_severity:
+      security: ["high","critical"]
+      deps: ["high","critical"]
+    complexity_max: "C"
+    eslint_error_level: "error"

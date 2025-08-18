@@ -1,0 +1,466 @@
+[
+  {
+    "name": "General Trading",
+    "desc": "Wholesale or retail trading of a wide range of goods"
+  },
+  {
+    "name": "Food & Beverage Trading",
+    "desc": "Import, export or wholesale trading of food and beverages"
+  },
+  {
+    "name": "Electronics & Appliances Trading",
+    "desc": "Trading of consumer electronics, appliances and accessories"
+  },
+  {
+    "name": "Building Materials Trading",
+    "desc": "Trading of cement, steel, timber, tiles and construction materials"
+  },
+  {
+    "name": "Automotive Spare Parts Trading",
+    "desc": "Trading of car parts, tyres, batteries and accessories"
+  },
+  {
+    "name": "Cosmetics & Personal Care Trading",
+    "desc": "Trading of cosmetics, perfumes, beauty and personal care products"
+  },
+  {
+    "name": "Textiles & Garments Trading",
+    "desc": "Trading of fabrics, apparel, fashion and accessories"
+  },
+  {
+    "name": "Jewellery & Precious Metals Trading",
+    "desc": "Trading of gold, diamonds, jewellery and precious metals"
+  },
+  {
+    "name": "Medical Equipment & Supplies Trading",
+    "desc": "Trading of medical devices, equipment and consumables"
+  },
+  {
+    "name": "Chemical Trading (Non-hazardous)",
+    "desc": "Trading of non-hazardous industrial and household chemicals"
+  },
+  {
+    "name": "E-commerce Store",
+    "desc": "Online retail store selling goods directly to consumers"
+  },
+  {
+    "name": "Marketplace Platform",
+    "desc": "Online marketplace connecting buyers and sellers"
+  },
+  {
+    "name": "Supermarket & Grocery Retail",
+    "desc": "Retail of food, groceries and household items"
+  },
+  {
+    "name": "Restaurant",
+    "desc": "Dine-in restaurant providing cooked meals"
+  },
+  {
+    "name": "Cafeteria & Fast Food",
+    "desc": "Quick-service food outlet or cafeteria"
+  },
+  {
+    "name": "Coffee Shop",
+    "desc": "Cafe serving coffee, beverages and light snacks"
+  },
+  {
+    "name": "Catering Services",
+    "desc": "Food preparation and catering for events and institutions"
+  },
+  {
+    "name": "Cloud Kitchen",
+    "desc": "Delivery-only kitchen preparing food for online orders"
+  },
+  {
+    "name": "Bakery & Confectionery",
+    "desc": "Production and retail of bakery and confectionery items"
+  },
+  {
+    "name": "Transportation & Logistics",
+    "desc": "Transporting goods or passengers and logistics services"
+  },
+  {
+    "name": "Freight Forwarding",
+    "desc": "Arrangement of international freight, shipping and documentation"
+  },
+  {
+    "name": "Customs Brokerage",
+    "desc": "Customs clearance and brokerage services"
+  },
+  {
+    "name": "Courier & Express Delivery",
+    "desc": "Parcel courier and last-mile delivery services"
+  },
+  {
+    "name": "Warehousing & Storage",
+    "desc": "General warehousing and storage services"
+  },
+  {
+    "name": "Cold Storage & Refrigerated Logistics",
+    "desc": "Temperature-controlled storage and logistics"
+  },
+  {
+    "name": "Passenger Bus Transport",
+    "desc": "Passenger transportation via rented buses and coaches"
+  },
+  {
+    "name": "School Bus Transport",
+    "desc": "Student transportation using school buses"
+  },
+  {
+    "name": "Car & Light Vehicle Rental",
+    "desc": "Short and long-term rental or leasing of cars"
+  },
+  {
+    "name": "Heavy Equipment & Machinery Rental",
+    "desc": "Rental of heavy machinery and construction equipment"
+  },
+  {
+    "name": "Vehicle Towing (no repair)",
+    "desc": "Towing and transporting broken down cars without repair"
+  },
+  {
+    "name": "Truck Transport & Materials Haulage",
+    "desc": "Road transport of materials using heavy and light trucks"
+  },
+  {
+    "name": "Marine Transport & Services",
+    "desc": "Marine logistics, boat services and ship support"
+  },
+  {
+    "name": "Aviation Support Services",
+    "desc": "Ground handling, charter brokerage and aviation support"
+  },
+  {
+    "name": "Construction Contracting (General)",
+    "desc": "General building construction and contracting works"
+  },
+  {
+    "name": "Civil Engineering & Infrastructure",
+    "desc": "Roads, bridges, utilities and infrastructure contracting"
+  },
+  {
+    "name": "MEP Contracting",
+    "desc": "Mechanical, electrical and plumbing contracting"
+  },
+  {
+    "name": "Interior Fit-out Contracting",
+    "desc": "Interior fit-out, partitions, ceilings and finishes"
+  },
+  {
+    "name": "Landscaping & Irrigation",
+    "desc": "Landscape design, soft and hard landscaping and irrigation"
+  },
+  {
+    "name": "Facilities Management",
+    "desc": "Integrated facilities management and maintenance services"
+  },
+  {
+    "name": "Building Maintenance (General)",
+    "desc": "General building repair and maintenance services"
+  },
+  {
+    "name": "HVAC Installation & Maintenance",
+    "desc": "Air conditioning, ventilation and cooling services"
+  },
+  {
+    "name": "Electrical Works & Maintenance",
+    "desc": "Electrical installation, wiring and maintenance"
+  },
+  {
+    "name": "Plumbing & Sanitary Works",
+    "desc": "Plumbing installation, piping and sanitary works"
+  },
+  {
+    "name": "Carpentry & Joinery",
+    "desc": "Woodwork, joinery and custom fabrication"
+  },
+  {
+    "name": "Painting & Decorating",
+    "desc": "Painting, coating and decorative finishes"
+  },
+  {
+    "name": "Pest Control Services",
+    "desc": "Pest management and fumigation services"
+  },
+  {
+    "name": "Cleaning Services",
+    "desc": "Residential, commercial and industrial cleaning"
+  },
+  {
+    "name": "Oil & Gas Field Services (Onshore/Offshore)",
+    "desc": "Support services for oil and gas fields and facilities"
+  },
+  {
+    "name": "Energy & Utilities Services",
+    "desc": "Power, water, renewable energy and utility services"
+  },
+  {
+    "name": "Manufacturing (General)",
+    "desc": "Light or medium-scale manufacturing and assembly"
+  },
+  {
+    "name": "Food Processing & Packaging",
+    "desc": "Processing, packing and bottling of food products"
+  },
+  {
+    "name": "Printing Press & Packaging",
+    "desc": "Commercial printing, packaging and labels"
+  },
+  {
+    "name": "Signage & Advertising Production",
+    "desc": "Fabrication of signboards, displays and branding"
+  },
+  {
+    "name": "IT Services & Support",
+    "desc": "IT support, networking, infrastructure and managed services"
+  },
+  {
+    "name": "Software Development",
+    "desc": "Custom software, web and mobile app development"
+  },
+  {
+    "name": "Cloud & Hosting Services",
+    "desc": "Web hosting, cloud infrastructure and DevOps services"
+  },
+  {
+    "name": "Cybersecurity Services",
+    "desc": "Security assessment, SOC and protection services"
+  },
+  {
+    "name": "Data Analytics & AI Services",
+    "desc": "Data engineering, analytics, machine learning and AI"
+  },
+  {
+    "name": "Telecom & IoT Services",
+    "desc": "Telecom solutions, IoT integration and device services"
+  },
+  {
+    "name": "Advertising & Marketing Agency",
+    "desc": "Advertising campaigns, media buying and brand strategy"
+  },
+  {
+    "name": "Digital Marketing & Social Media",
+    "desc": "SEO, SEM, social media management and performance marketing"
+  },
+  {
+    "name": "Public Relations Services",
+    "desc": "PR strategy, media relations and communications"
+  },
+  {
+    "name": "Photography & Videography",
+    "desc": "Commercial photo and video production"
+  },
+  {
+    "name": "Film & Media Production",
+    "desc": "Production of films, TV, online media and content"
+  },
+  {
+    "name": "Professional Consulting",
+    "desc": "Business, management and strategy consulting"
+  },
+  {
+    "name": "Accounting & Bookkeeping",
+    "desc": "Accounting, bookkeeping and VAT services"
+  },
+  {
+    "name": "Audit & Assurance",
+    "desc": "External and internal audit services"
+  },
+  {
+    "name": "Legal Consultancy",
+    "desc": "Legal advisory and legal documentation (non-advocacy)"
+  },
+  {
+    "name": "PRO & Document Clearing",
+    "desc": "Government liaison, visa processing and document clearing"
+  },
+  {
+    "name": "Typing & Attestation Services",
+    "desc": "Typing center, attestation and translation services"
+  },
+  {
+    "name": "Recruitment & HR Consultancy",
+    "desc": "Manpower recruitment and HR advisory"
+  },
+  {
+    "name": "Manpower Supply (Outsourcing)",
+    "desc": "Provision of temporary or outsourced workforce"
+  },
+  {
+    "name": "Training & Education Services",
+    "desc": "Professional training, coaching and education services"
+  },
+  {
+    "name": "School & Academic Institution",
+    "desc": "Private school or academic education provider"
+  },
+  {
+    "name": "Healthcare Clinic",
+    "desc": "Outpatient medical or dental clinic services"
+  },
+  {
+    "name": "Pharmacy & Drugstore",
+    "desc": "Retail sale of medicines and health products"
+  },
+  {
+    "name": "Diagnostic Laboratory & Radiology",
+    "desc": "Medical testing and imaging services"
+  },
+  {
+    "name": "Fitness Center & Gym",
+    "desc": "Health club, gym or personal training studio"
+  },
+  {
+    "name": "Spa & Salon",
+    "desc": "Beauty salon, spa and wellness services"
+  },
+  {
+    "name": "Real Estate Brokerage",
+    "desc": "Buying, selling and leasing brokerage of real estate"
+  },
+  {
+    "name": "Property Management",
+    "desc": "Management of residential or commercial properties"
+  },
+  {
+    "name": "Holiday Homes Rental",
+    "desc": "Short-term holiday home rental management"
+  },
+  {
+    "name": "Travel Agency & Tourism",
+    "desc": "Travel agency, ticketing and tourism services"
+  },
+  {
+    "name": "Event Management",
+    "desc": "Planning and management of events and exhibitions"
+  },
+  {
+    "name": "Security Services",
+    "desc": "Security guard services and security systems"
+  },
+  {
+    "name": "Automotive Workshop & Repair",
+    "desc": "Vehicle repair, maintenance and mechanical services"
+  },
+  {
+    "name": "Car Wash & Detailing",
+    "desc": "Vehicle washing and detailing services"
+  },
+  {
+    "name": "Vehicle Inspection & Testing",
+    "desc": "Vehicle testing, inspection and related services"
+  },
+  {
+    "name": "Agriculture & Farming Services",
+    "desc": "Agricultural, greenhouse and farm support services"
+  },
+  {
+    "name": "Waste Management & Recycling",
+    "desc": "Collection, sorting and recycling of waste materials"
+  },
+  {
+    "name": "Computer Trading",
+    "desc": "Retail or wholesale trading of computers, laptops, printers and IT accessories"
+  },
+  {
+    "name": "IT Training & Certification",
+    "desc": "Training in computer software, programming, office applications and IT certifications"
+  },
+  {
+    "name": "Copy & Print Center",
+    "desc": "Retail copy, print, lamination, scanning and document services"
+  },
+  {
+    "name": "Gifts & Souvenirs Trading",
+    "desc": "Retail or wholesale trading of gifts, souvenirs and novelty items"
+  },
+  {
+    "name": "Industrial Machinery & Equipment Trading",
+    "desc": "Trading of industrial machines, pumps, motors and mechanical equipment"
+  },
+  {
+    "name": "Oilfield Equipment Trading",
+    "desc": "Trading of oil and gas well equipment and field supplies"
+  },
+  {
+    "name": "Fresh Fish & Seafood Retail",
+    "desc": "Retail sale of fresh fish, seafood and marine products"
+  },
+  {
+    "name": "Butchery & Fresh Meat Retail",
+    "desc": "Retail sale of fresh meat and butchery products"
+  },
+  {
+    "name": "Frozen Foods Retail",
+    "desc": "Retail sale of frozen meat, poultry and seafood products"
+  },
+  {
+    "name": "Motorcycles & Scooters Trading",
+    "desc": "Trading of motorcycles, scooters and related parts"
+  },
+  {
+    "name": "Scooter Rental",
+    "desc": "Rental of scooters and similar light vehicles"
+  },
+  {
+    "name": "Wallpaper Fixing Works",
+    "desc": "Installation and fixing of wallpaper and wall coverings"
+  },
+  {
+    "name": "Floor & Wall Tiling Works",
+    "desc": "Floor and wall tiling installation services"
+  },
+  {
+    "name": "Carpets & Rugs Retail",
+    "desc": "Retail sale of carpets, rugs and floor coverings"
+  },
+  {
+    "name": "Furniture Retail",
+    "desc": "Retail sale of household and office furniture"
+  },
+  {
+    "name": "Firefighting & Safety Equipment Trading",
+    "desc": "Trading of fire extinguishers, safety gear and firefighting systems components"
+  },
+  {
+    "name": "Swimming Pools Maintenance",
+    "desc": "Maintenance and cleaning of swimming pools and related equipment"
+  },
+  {
+    "name": "Sports Facilities Contracting",
+    "desc": "Construction and maintenance of sports courts, gyms and sports facilities"
+  },
+  {
+    "name": "Graphic Design Services",
+    "desc": "Graphic design, branding, layout and creative artwork services"
+  },
+  {
+    "name": "Calligraphy & Mural Painting",
+    "desc": "Artistic calligraphy, murals and decorative painting services"
+  },
+  {
+    "name": "Sweet Shop & Confectionery Retail",
+    "desc": "Retail sale of sweets, pastries and confectionery items"
+  },
+  {
+    "name": "Mobile Phones Repair & Accessories",
+    "desc": "Repair of mobile phones and retail of accessories and spare parts"
+  },
+  {
+    "name": "SIM Cards Trading",
+    "desc": "Retail sale of SIM cards, top-ups and related telecom products"
+  },
+  {
+    "name": "Auto Electrical Repair",
+    "desc": "Automotive electrical diagnostics and repair services"
+  },
+  {
+    "name": "Heavy Equipment Spare Parts Trading",
+    "desc": "Trading of spare parts for heavy equipment and machinery"
+  },
+  {
+    "name": "Building Demolition & Debris Removal",
+    "desc": "Demolition works and removal/transport of construction debris"
+  }
+]
